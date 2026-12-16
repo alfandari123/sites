@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>גרגר | תכשיטים (אתר לדוגמה)</title>
+<meta name="description" content="אתר לדוגמה לחנות תכשיטים: קטלוג, סל והזמנה בוואטסאפ.">
+<meta property="og:title" content="גרגר | תכשיטים (אתר לדוגמה)">
+<meta property="og:description" content="אתר לדוגמה לחנות תכשיטים: קטלוג, סל והזמנה בוואטסאפ.">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/a11y.css">
+<style>
+:root{--bg:#062e27;--panel:#0c4237;--ink:#fdf6e9;--a1:#ffc34d;--a2:#ff7a59;--on:#1d1206;--r:999px;--r2:26px;
+--head:'Secular One',sans-serif;--body:'Heebo',sans-serif}
+.hero{text-align:center;background:radial-gradient(circle at 50% 30%,#14735f,var(--bg) 70%)}
+.ring{width:min(92vw,520px);height:300px;margin:0 auto 20px;perspective:900px;position:relative}
+.ring div{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 26s linear infinite}
+.ring img{position:absolute;left:calc(50% - 70px);top:50px;width:140px;height:190px;object-fit:cover;border-radius:80px 80px 18px 18px;border:2px solid var(--a1);transform:rotateY(calc(var(--i)*60deg)) translateZ(clamp(130px,30vw,210px))}
+@keyframes spin{to{transform:rotateY(360deg)}}
+.hero .btns{justify-content:center}
+.card img{width:100%;aspect-ratio:1;object-fit:cover}
+.card .in{display:grid;gap:8px;justify-items:start}
+.card h3{margin:0}
+.card strong{font-size:1.4rem;color:var(--a1)}
+.card .btn{padding:10px 20px;font-size:.95rem}
+#cart ul{list-style:none;padding:0;margin:0}
+#cart li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff2a}
+#cart li button{background:none;border:0;color:var(--a2);cursor:pointer;font:inherit;text-decoration:underline}
+.cart-link{position:fixed;left:16px;bottom:76px;z-index:30;background:var(--a1);color:var(--on);border-radius:999px;padding:11px 18px;font-weight:700;text-decoration:none}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);line-height:1.02;margin:0 0 .5em}
+h1{font-size:clamp(3.4rem,13vw,8.5rem)}
+h2{font-size:clamp(2.4rem,7vw,4.6rem)}
+h3{font-size:clamp(1.5rem,3.5vw,2.1rem)}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+section{padding:clamp(56px,9vw,110px) 0}
+.skip-link{position:absolute;top:-60px;right:8px;background:#fff;color:#000;padding:8px 14px;z-index:99}
+.skip-link:focus{top:8px}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.ribbon{margin:0;padding:6px 12px;text-align:center;font-size:.85rem;background:#000;color:#fff}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{font-family:var(--head);font-size:1.9rem;text-decoration:none}
+.bar nav{display:flex;gap:18px;font-weight:500}
+.bar nav a{text-decoration:none}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 1.05rem var(--body);padding:15px 30px;border-radius:var(--r);
+ background:linear-gradient(100deg,var(--a1),var(--a2));color:var(--on);text-decoration:none;box-shadow:0 10px 30px -10px var(--a1);transition:transform .2s}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.hero{min-height:min(88vh,760px);display:grid;align-items:center;position:relative;isolation:isolate}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.card{background:var(--panel);border-radius:var(--r2);overflow:hidden;transform-style:preserve-3d;transition:transform .25s,box-shadow .25s}
+.card:hover{box-shadow:0 30px 60px -25px var(--a1)}
+.card .in{padding:22px}
+.marquee{overflow:hidden;background:linear-gradient(90deg,var(--a1),var(--a2));color:var(--on);transform:rotate(-2deg) scale(1.03);direction:ltr}
+.marquee div{display:flex;width:max-content;animation:run 22s linear infinite;font-family:var(--head);font-size:2.2rem;padding:8px 0}
+.marquee span{padding:0 26px;white-space:nowrap;direction:rtl}
+@keyframes run{to{transform:translateX(-50%)}}
+form{display:grid;gap:14px;background:var(--panel);padding:clamp(20px,4vw,38px);border-radius:var(--r2);max-width:620px}
+label{display:grid;gap:6px;font-weight:500}
+input,select,textarea{font:inherit;padding:13px;border-radius:12px;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--bg);color:var(--ink);width:100%}
+footer{padding:40px 0 90px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);font-size:.92rem}
+.wa-float{position:fixed;left:16px;bottom:16px;z-index:30;background:#25d366;color:#04240f;border-radius:999px;padding:13px 20px;font-weight:700;text-decoration:none;box-shadow:0 10px 24px #0006}
+.a11y-toggle{right:16px;left:auto!important}
+.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+@keyframes rise{from{opacity:.2;transform:translateY(60px) scale(.96)}to{opacity:1;transform:none}}
+.a11y-still *{animation:none!important;transition:none!important}
+@media(max-width:640px){.bar nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+<p class="ribbon">אתר לדוגמה. העסק, המחירים והפרטים בדיוניים. <a href="../index.html">לכל הדוגמאות</a></p>
+<header class="bar"><div class="wrap"><a class="brand" href="#main">גרגר</a><nav aria-label="ניווט ראשי"><a href="#shop">קולקציה</a><a href="#cart">סל</a></nav></div></header>
+<main id="main">
+
+<section class="hero"><div class="wrap"><div class="ring" aria-hidden="true"><div><img src="https://images.pexels.com/photos/16935588/pexels-photo-16935588.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" style="--i:0"><img src="https://images.pexels.com/photos/28716777/pexels-photo-28716777.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" style="--i:1"><img src="https://images.pexels.com/photos/8165653/pexels-photo-8165653.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" style="--i:2"><img src="https://images.pexels.com/photos/13924051/pexels-photo-13924051.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" style="--i:3"><img src="https://images.pexels.com/photos/7371946/pexels-photo-7371946.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" style="--i:4"><img src="https://images.pexels.com/photos/8274719/pexels-photo-8274719.jpeg?auto=compress&cs=tinysrgb&w=300" alt="" style="--i:5"></div></div>
+<h1>גרגר</h1><p style="font-size:1.35rem">תכשיטים קטנים שעושים את כל ההבדל. בוחרים, מזמינים בוואטסאפ, מקבלים עד הבית.</p>
+<div class="btns"><a class="btn" href="#shop">לקולקציה</a></div></div></section>
+<div class="marquee" aria-hidden="true"><div><span>משלוח לכל הארץ ✦</span><span>אריזת מתנה ✦</span><span>החלפה תוך 14 יום ✦</span><span>משלוח לכל הארץ ✦</span><span>אריזת מתנה ✦</span><span>החלפה תוך 14 יום ✦</span><span>משלוח לכל הארץ ✦</span><span>אריזת מתנה ✦</span><span>החלפה תוך 14 יום ✦</span><span>משלוח לכל הארץ ✦</span><span>אריזת מתנה ✦</span><span>החלפה תוך 14 יום ✦</span></div></div>
+<section id="shop"><div class="wrap"><h2>הקולקציה</h2><div class="grid"><article class="card rise" data-tilt><img src="https://images.pexels.com/photos/16935588/pexels-photo-16935588.jpeg?auto=compress&cs=tinysrgb&w=700" alt="שרשרת לב" loading="lazy"><div class="in"><h3>שרשרת לב</h3><strong>₪149</strong><button class="btn" type="button" data-add="שרשרת לב" data-price="149">הוספה לסל</button></div></article><article class="card rise" data-tilt><img src="https://images.pexels.com/photos/4889719/pexels-photo-4889719.jpeg?auto=compress&cs=tinysrgb&w=700" alt="תליון מטבע" loading="lazy"><div class="in"><h3>תליון מטבע</h3><strong>₪169</strong><button class="btn" type="button" data-add="תליון מטבע" data-price="169">הוספה לסל</button></div></article><article class="card rise" data-tilt><img src="https://images.pexels.com/photos/7371946/pexels-photo-7371946.jpeg?auto=compress&cs=tinysrgb&w=700" alt="צ׳וקר עדין" loading="lazy"><div class="in"><h3>צ׳וקר עדין</h3><strong>₪119</strong><button class="btn" type="button" data-add="צ׳וקר עדין" data-price="119">הוספה לסל</button></div></article><article class="card rise" data-tilt><img src="https://images.pexels.com/photos/28716777/pexels-photo-28716777.jpeg?auto=compress&cs=tinysrgb&w=700" alt="עגילי גל" loading="lazy"><div class="in"><h3>עגילי גל</h3><strong>₪139</strong><button class="btn" type="button" data-add="עגילי גל" data-price="139">הוספה לסל</button></div></article><article class="card rise" data-tilt><img src="https://images.pexels.com/photos/8165653/pexels-photo-8165653.jpeg?auto=compress&cs=tinysrgb&w=700" alt="צמיד חוליות" loading="lazy"><div class="in"><h3>צמיד חוליות</h3><strong>₪189</strong><button class="btn" type="button" data-add="צמיד חוליות" data-price="189">הוספה לסל</button></div></article><article class="card rise" data-tilt><img src="https://images.pexels.com/photos/8274719/pexels-photo-8274719.jpeg?auto=compress&cs=tinysrgb&w=700" alt="סט טבעות" loading="lazy"><div class="in"><h3>סט טבעות</h3><strong>₪159</strong><button class="btn" type="button" data-add="סט טבעות" data-price="159">הוספה לסל</button></div></article>
+</div></div></section>
+<section id="cart" style="padding-top:0"><div class="wrap"><h2>הסל שלך</h2>
+<form data-wa="היי, אשמח להזמין (מהאתר לדוגמה של גרגר)">
+<ul id="lines" aria-live="polite"></ul><p id="total">הסל ריק</p><input type="hidden" name="הזמנה" id="order">
+<label>שם<input name="שם" required autocomplete="name"></label>
+<label>כתובת למשלוח<input name="כתובת" required autocomplete="street-address"></label>
+<button class="btn" type="submit">שליחת ההזמנה בוואטסאפ</button></form></div></section>
+<a class="cart-link" href="#cart">סל: <span id="count">0</span></a>
+
+</main>
+<footer><div class="wrap">
+<details id="accessibility"><summary>הצהרת נגישות</summary>
+<p>האתר נבנה מתוך כוונה להיות נגיש: ניווט במקלדת, טקסט חלופי לתמונות, ותפריט להגדלת טקסט, ניגודיות ועצירת אנימציות.
+טרם בוצעה בדיקה של בודק נגישות מורשה. נתקלתם בקושי? כתבו בוואטסאפ 058-7618561.</p></details>
+<p>התמונות מאתר Pexels. העסק בדיוני ומשמש להדגמה בלבד.</p>
+</div></footer>
+<a class="wa-float" href="https://wa.me/972587618561?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%9C%D7%93%D7%95%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%92%D7%A8%D7%92%D7%A8">וואטסאפ</a>
+<button class="a11y-toggle" id="a11y-toggle" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="תפריט נגישות"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg></button>
+<div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="הגדרות נגישות" hidden><h2>נגישות</h2><ul>
+<li><button type="button" data-a11y="size" aria-pressed="false">גודל טקסט: <span>100%</span></button></li>
+<li><button type="button" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button></li>
+<li><button type="button" data-a11y="links" aria-pressed="false">הדגשת קישורים</button></li>
+<li><button type="button" data-a11y="still" aria-pressed="false">עצירת אנימציות</button></li>
+<li><button type="button" data-a11y="reset">איפוס הגדרות</button></li></ul><a href="#accessibility">להצהרת הנגישות</a></div>
+<script src="../shared/a11y.js"></script>
+<script>
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('a11y-still');
+document.querySelectorAll('[data-tilt]').forEach(el=>{
+ el.addEventListener('pointermove',e=>{if(still()||e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});
+ el.addEventListener('pointerleave',()=>el.style.transform='')});
+// Form -> ready WhatsApp message. The site stores and sends nothing by itself.
+document.querySelectorAll('form[data-wa]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+ const lines=[f.dataset.wa];new FormData(f).forEach((v,k)=>{if(v.trim())lines.push(k+': '+v.trim())});
+ open('https://wa.me/972587618561?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener')}));
+
+const cart=[];const $=id=>document.getElementById(id);
+function draw(){$('lines').innerHTML=cart.map((c,i)=>`<li><span>${c.n} · ₪${c.p}</span><button type="button" data-del="${i}">הסרה</button></li>`).join('');
+ const s=cart.reduce((a,c)=>a+c.p,0);$('total').textContent=cart.length?'סה"כ: ₪'+s:'הסל ריק';$('count').textContent=cart.length;
+ $('order').value=cart.length?cart.map(c=>c.n).join(', ')+' | סה"כ ₪'+s:''}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
+ if(a){cart.push({n:a.dataset.add,p:+a.dataset.price});draw();a.textContent='נוסף ✓';setTimeout(()=>a.textContent='הוספה לסל',900)}
+ if(d){cart.splice(+d.dataset.del,1);draw()}});
+</script>
+</body>
+</html>
